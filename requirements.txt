@@ -1,0 +1,18 @@
+pandas>=2.1
+numpy>=1.24
+matplotlib>=3.7
+seaborn>=0.12
+plotly>=5.18
+scikit-learn>=1.3
+xgboost>=2.0
+shap>=0.44
+statsmodels>=0.14
+yfinance>=0.2.40
+vaderSentiment>=3.3
+joblib>=1.3
+streamlit>=1.30
+jupyter
+pytest
+# Optional extensions (heavy, install only if you want them):
+# prophet
+# torch

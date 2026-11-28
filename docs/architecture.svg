@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>.b{fill:#f8fafc;stroke:#475569;stroke-width:1.5;rx:8}.d{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.5;rx:8}.m{fill:#dcfce7;stroke:#15803d;stroke-width:1.5;rx:8}.o{fill:#fef3c7;stroke:#b45309;stroke-width:1.5;rx:8}.u{fill:#fce7f3;stroke:#be185d;stroke-width:1.5;rx:8}.t{font-weight:bold;fill:#0f172a}.s{fill:#334155;font-size:11.5px}.l{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#a)}.h{font-weight:bold;font-size:14px;fill:#0f172a}</style>
+  </defs>
+  <text x="500" y="28" text-anchor="middle" class="h" font-size="18">Stock Market Trend Prediction &amp; Analysis System - Architecture</text>
+
+  <text x="20" y="62" class="h">1. Data</text>
+  <rect class="d" x="20" y="72" width="170" height="64"/><text x="105" y="98" text-anchor="middle" class="t">yfinance (OHLCV)</text><text x="105" y="116" text-anchor="middle" class="s">data_collection.py</text>
+  <rect class="d" x="225" y="72" width="170" height="64"/><text x="310" y="98" text-anchor="middle" class="t">Cleaning</text><text x="310" y="116" text-anchor="middle" class="s">sort, dedupe, ffill, checks</text>
+  <rect class="d" x="430" y="72" width="170" height="64"/><text x="515" y="98" text-anchor="middle" class="t">Feature engineering</text><text x="515" y="116" text-anchor="middle" class="s">SMA EMA RSI MACD BB vol</text>
+  <rect class="d" x="635" y="72" width="170" height="64"/><text x="720" y="98" text-anchor="middle" class="t">Target (UP / DOWN)</text><text x="720" y="116" text-anchor="middle" class="s">Close[t+h] &gt; Close[t]</text>
+  <rect class="o" x="830" y="72" width="130" height="64"/><text x="895" y="98" text-anchor="middle" class="t">News headlines</text><text x="895" y="116" text-anchor="middle" class="s">VADER sentiment (opt.)</text>
+  <path class="l" d="M190,104 H225"/><path class="l" d="M395,104 H430"/><path class="l" d="M600,104 H635"/><path class="l" d="M830,104 H805" stroke-dasharray="5 4"/>
+
+  <text x="20" y="196" class="h">2. Modeling</text>
+  <rect class="m" x="20" y="206" width="210" height="76"/><text x="125" y="232" text-anchor="middle" class="t">Chronological split</text><text x="125" y="250" text-anchor="middle" class="s">train = past, test = latest 20%</text><text x="125" y="266" text-anchor="middle" class="s">gap of h days, no shuffling</text>
+  <rect class="m" x="265" y="206" width="230" height="76"/><text x="380" y="232" text-anchor="middle" class="t">Models + baseline</text><text x="380" y="250" text-anchor="middle" class="s">LogReg, RandomForest,</text><text x="380" y="266" text-anchor="middle" class="s">XGBoost, SVM, majority class</text>
+  <rect class="m" x="530" y="206" width="230" height="76"/><text x="645" y="232" text-anchor="middle" class="t">TimeSeriesSplit tuning</text><text x="645" y="250" text-anchor="middle" class="s">grid search on TRAIN only</text><text x="645" y="266" text-anchor="middle" class="s">best model chosen by CV</text>
+  <rect class="m" x="795" y="206" width="165" height="76"/><text x="877" y="232" text-anchor="middle" class="t">Evaluation</text><text x="877" y="250" text-anchor="middle" class="s">Acc Prec Rec F1 AUC</text><text x="877" y="266" text-anchor="middle" class="s">confusion matrix</text>
+  <path class="l" d="M720,136 V168 H125 V206"/><path class="l" d="M230,244 H265"/><path class="l" d="M495,244 H530"/><path class="l" d="M760,244 H795"/>
+
+  <text x="20" y="318" class="h">3. Analysis</text>
+  <rect class="m" x="20" y="328" width="215" height="70"/><text x="127" y="354" text-anchor="middle" class="t">Explainability</text><text x="127" y="372" text-anchor="middle" class="s">feature / permutation importance</text><text x="127" y="387" text-anchor="middle" class="s">SHAP (tree models)</text>
+  <rect class="o" x="262" y="328" width="215" height="70"/><text x="370" y="354" text-anchor="middle" class="t">Forecasting extension</text><text x="370" y="372" text-anchor="middle" class="s">ARIMA, Prophet, LSTM</text><text x="370" y="387" text-anchor="middle" class="s">scored on the same UP/DOWN task</text>
+  <rect class="o" x="504" y="328" width="215" height="70"/><text x="612" y="354" text-anchor="middle" class="t">Sentiment A/B test</text><text x="612" y="372" text-anchor="middle" class="s">with vs without sentiment</text><text x="612" y="387" text-anchor="middle" class="s">features (lagged, no leakage)</text>
+  <rect class="m" x="746" y="328" width="214" height="70"/><text x="853" y="354" text-anchor="middle" class="t">Backtesting</text><text x="853" y="372" text-anchor="middle" class="s">BUY / HOLD / SELL, costs</text><text x="853" y="387" text-anchor="middle" class="s">return, drawdown, Sharpe, trades</text>
+  <path class="l" d="M645,282 V305 H127 V328"/><path class="l" d="M645,282 V305 H853 V328"/><path class="l" d="M645,305 H370 V328"/><path class="l" d="M960,104 H985 V313 H612 V328" stroke-dasharray="5 4"/>
+
+  <text x="20" y="436" class="h">4. App</text>
+  <rect class="b" x="20" y="446" width="300" height="64"/><text x="170" y="472" text-anchor="middle" class="t">artifacts/{ticker}/</text><text x="170" y="490" text-anchor="middle" class="s">models .joblib, metrics.json, predictions.csv, SHAP png</text>
+  <rect class="u" x="400" y="446" width="560" height="64"/><text x="680" y="468" text-anchor="middle" class="t">Streamlit app (app/streamlit_app.py)</text><text x="680" y="488" text-anchor="middle" class="s">Dashboard | Analytics | ML | Backtesting | Sentiment</text><text x="680" y="502" text-anchor="middle" class="s">stock selector, indicators, predicted trend + probability, history</text>
+  <path class="l" d="M320,478 H400"/><path class="l" d="M127,398 V446" />  <path class="l" d="M370,398 V420 H170 V446"/><path class="l" d="M853,398 V420 H900 V446"/>
+  <text x="500" y="545" text-anchor="middle" class="s">Educational project - not financial advice. Backtests do not guarantee future performance.</text>
+</svg>

@@ -1,0 +1,173 @@
+{
+  "ticker": "INFY.NS",
+  "horizon": 1,
+  "best_model": "Logistic Regression",
+  "cleaning": {
+    "rows_in": 2199,
+    "duplicate_dates": 0,
+    "missing_before": 0,
+    "inconsistent_rows_dropped": 0,
+    "extreme_moves_over_20pct": 0,
+    "zero_volume_days": 2,
+    "rows_out": 2199
+  },
+  "n_train": 1717,
+  "n_test": 429,
+  "train_period": [
+    "2018-03-14",
+    "2025-02-21"
+  ],
+  "test_period": [
+    "2025-02-25",
+    "2026-11-26"
+  ],
+  "test_up_share": 0.4662004662004662,
+  "train_up_share": 0.5288293535235876,
+  "models": [
+    {
+      "model": "Baseline (majority)",
+      "cv_roc_auc": null,
+      "best_params": {},
+      "accuracy": 0.4662004662004662,
+      "precision": 0.4662004662004662,
+      "recall": 1.0,
+      "f1": 0.6359300476947536,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          229
+        ],
+        [
+          0,
+          200
+        ]
+      ]
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc": 0.5404947974565019,
+      "best_params": {
+        "clf__C": 0.1
+      },
+      "accuracy": 0.5384615384615384,
+      "precision": 0.5041666666666667,
+      "recall": 0.605,
+      "f1": 0.55,
+      "roc_auc": 0.5372270742358078,
+      "confusion_matrix": [
+        [
+          110,
+          119
+        ],
+        [
+          79,
+          121
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.5185524823332258,
+      "best_params": {
+        "clf__max_depth": 3,
+        "clf__min_samples_leaf": 50
+      },
+      "accuracy": 0.5104895104895105,
+      "precision": 0.48344370860927155,
+      "recall": 0.73,
+      "f1": 0.5816733067729084,
+      "roc_auc": 0.520764192139738,
+      "confusion_matrix": [
+        [
+          73,
+          156
+        ],
+        [
+          54,
+          146
+        ]
+      ]
+    },
+    {
+      "model": "XGBoost",
+      "cv_roc_auc": 0.5187757991899424,
+      "best_params": {
+        "clf__learning_rate": 0.05,
+        "clf__max_depth": 3,
+        "clf__n_estimators": 200
+      },
+      "accuracy": 0.47785547785547783,
+      "precision": 0.452,
+      "recall": 0.565,
+      "f1": 0.5022222222222222,
+      "roc_auc": 0.5058515283842795,
+      "confusion_matrix": [
+        [
+          92,
+          137
+        ],
+        [
+          87,
+          113
+        ]
+      ]
+    },
+    {
+      "model": "SVM",
+      "cv_roc_auc": 0.5157399765282231,
+      "best_params": {
+        "clf__C": 0.5
+      },
+      "accuracy": 0.5174825174825175,
+      "precision": 0.48616600790513836,
+      "recall": 0.615,
+      "f1": 0.543046357615894,
+      "roc_auc": 0.47489082969432317,
+      "confusion_matrix": [
+        [
+          99,
+          130
+        ],
+        [
+          77,
+          123
+        ]
+      ]
+    }
+  ],
+  "backtest_default": {
+    "initial_capital": 100000.0,
+    "final_value": 80195.91786890979,
+    "total_return": -0.19804082131090206,
+    "max_drawdown": -0.3365388985043888,
+    "sharpe_ratio": -0.4760935021843236,
+    "num_trades": 33,
+    "buy_hold_final_value": 72007.26556562207,
+    "buy_hold_return": -0.2799273443437793,
+    "buy_hold_max_drawdown": -0.4125650178032406,
+    "buy_hold_sharpe": -0.510066889803981,
+    "days_invested_pct": 0.5841121495327103
+  },
+  "forecasting": [
+    {
+      "model": "ARIMA(1,0,1)",
+      "accuracy": 0.47086247086247085,
+      "f1": 0.6356340288924559,
+      "roc_auc": 0.5376637554585153
+    }
+  ],
+  "sentiment_lift": null,
+  "shap": true,
+  "latest": {
+    "date": "2026-11-27",
+    "close": 1151.300048828125,
+    "probas": {
+      "Baseline (majority)": 1.0,
+      "Logistic Regression": 0.5830774255233165,
+      "Random Forest": 0.49897244605419727,
+      "XGBoost": 0.41251295804977417,
+      "SVM": 0.5278098028303913
+    }
+  }
+}
