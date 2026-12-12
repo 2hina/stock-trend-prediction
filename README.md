@@ -4,6 +4,8 @@ An end-to-end machine-learning project that classifies whether a stock's close w
 
 It deliberately predicts **direction, not price**, and it is built to be honest: chronological validation, a majority-class baseline, no leakage, and no tuning on the test set. If the models barely beat chance, the project reports that.
 
+**Live Demo: ** https://stock-trend-prediction-analysis.streamlit.app
+
 > Educational/research project - not financial advice. Backtest results do not guarantee future performance.
 
 ![Architecture](docs/architecture.svg)
