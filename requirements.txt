@@ -11,8 +11,6 @@ yfinance>=0.2.40
 vaderSentiment>=3.3
 joblib>=1.3
 streamlit>=1.30
-jupyter
-pytest
 # Optional extensions (heavy, install only if you want them):
 # prophet
 # torch
